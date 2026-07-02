@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Core surfaces — near-black with a green tint */
+  --color-void: #04070a;
+  --color-abyss: #060b09;
+  --color-panel: #0a120e;
+  --color-panel-2: #0d1712;
+  --color-raise: #12201a;
+  --color-line: #16261e;
+  --color-line-2: #1e372a;
+
+  /* Matrix green scale */
+  --color-matrix: #2bff88;
+  --color-matrix-dim: #1fd471;
+  --color-matrix-deep: #0e6b3d;
+  --color-matrix-ghost: #123c26;
+
+  /* Text */
+  --color-ink: #d7e6dc;
+  --color-ink-dim: #8aa694;
+  --color-ink-faint: #55705f;
+
+  /* Status accents */
+  --color-amber: #ffb454;
+  --color-red: #ff5c5c;
+  --color-teal: #34d3c2;
+  --color-cyan: #58c8ff;
+
+  /* Business identities */
+  --color-xtechs: #2ec8a6;
+  --color-techtrix: #e8c84a;
+  --color-avgjoe: #ff8a6b;
+  --color-shared: #9fb4a8;
+
+  --shadow-glow: 0 0 12px 0 rgb(43 255 136 / 0.18);
+  --shadow-glow-lg: 0 0 28px 2px rgb(43 255 136 / 0.14);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(43 255 136 / 0.25);
+}
+
+/* ---- Scrollbars: thin, tactical ---- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-2) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-line-2);
+  border-radius: 3px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- HUD utilities ---- */
+
+/* Terminal-style micro label */
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+/* Panel = system module card */
+.hud-panel {
+  position: relative;
+  background: linear-gradient(160deg, rgb(13 23 18 / 0.75), rgb(8 14 11 / 0.9));
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  backdrop-filter: blur(6px);
+}
+.hud-panel:hover {
+  border-color: var(--color-line-2);
+}
+
+/* Corner brackets on featured panels */
+.hud-corners::before,
+.hud-corners::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+.hud-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--color-matrix-dim);
+  border-left: 1px solid var(--color-matrix-dim);
+}
+.hud-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--color-matrix-dim);
+  border-right: 1px solid var(--color-matrix-dim);
+}
+
+/* Soft glow pulse for live indicators */
+@keyframes hud-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 6px 1px rgb(43 255 136 / 0.5);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 2px 0 rgb(43 255 136 / 0.2);
+  }
+}
+.hud-live {
+  animation: hud-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hud-pulse-red {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 6px 1px rgb(255 92 92 / 0.5);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 2px 0 rgb(255 92 92 / 0.2);
+  }
+}
+.hud-live-red {
+  animation: hud-pulse-red 1.6s ease-in-out infinite;
+}
+
+/* Panel entrance */
+@keyframes hud-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hud-enter {
+  animation: hud-fade-in 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-live,
+  .hud-live-red,
+  .hud-enter {
+    animation: none;
+  }
+}
